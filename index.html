@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Suraj Sagar Chathiri — Data Analyst & AI/ML Professional</title>
-<meta name="description" content="Data Analyst & AI/ML Professional. 3+ years delivering scalable analytics, LLM-powered automation, and predictive intelligence across $3.6B+ financial portfolios."/>
-<meta property="og:title" content="Suraj Sagar Chathiri — Data Analyst & AI/ML"/>
-<meta property="og:description" content="Turning enterprise data into decisions — from $2.8B portfolios to GenAI pipelines."/>
+<title>Suraj Sagar Chathiri — Data Scientist</title>
+<meta name="description" content="Data Scientist with 4+ years building ML and analytics solutions across healthcare and financial services — clinical NLP, predictive modeling, and MLOps at scale."/>
+<meta property="og:title" content="Suraj Sagar Chathiri — Data Scientist"/>
+<meta property="og:description" content="Turning healthcare and fintech data into decisions — from clinical NLP to production ML pipelines."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://surajchathiri.github.io"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Suraj Sagar Chathiri — Data Analyst & AI/ML"/>
+<meta name="twitter:title" content="Suraj Sagar Chathiri — Data Scientist"/>
 <meta name="theme-color" content="#060810"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -49,8 +49,9 @@ html{scroll-behavior:smooth;font-size:15px;}
 body{
   background:var(--bg);color:var(--text);
   font-family:var(--font-b);line-height:1.65;
-  overflow-x:hidden;cursor:none;
+  overflow-x:hidden;
 }
+html.has-custom-cursor body{cursor:none;}
 ::selection{background:rgba(91,143,255,0.3);color:#fff;}
 ::-webkit-scrollbar{width:3px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
@@ -61,7 +62,7 @@ a{color:inherit;text-decoration:none;}
 /* ============================================================
    CURSOR
    ============================================================ */
-#cur,#cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+#cur,#cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;}
 #cur{width:10px;height:10px;background:var(--blue);transition:width .2s,height .2s,opacity .3s;mix-blend-mode:screen;}
 #cur-ring{width:38px;height:38px;border:1px solid rgba(91,143,255,0.45);z-index:9998;transition:width .25s var(--ease),height .25s var(--ease);}
 
@@ -179,6 +180,18 @@ nav.scrolled{
 .kpi-unit{font-size:22px;letter-spacing:0;}
 .kpi-sep{width:1px;background:var(--border);align-self:stretch;}
 .kpi-label{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--faint);margin-top:5px;text-transform:uppercase;}
+.kpi-spark{display:block;margin:8px auto 0;overflow:visible;}
+.kpi-spark path{
+  fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:120;stroke-dashoffset:120;
+  animation:sparkDraw 1.4s var(--ease) 1.1s forwards;
+}
+.kpi-spark circle{
+  opacity:0;
+  animation:sparkDot .4s ease 2.4s forwards;
+}
+@keyframes sparkDraw{to{stroke-dashoffset:0;}}
+@keyframes sparkDot{to{opacity:1;}}
 .hero-btns{
   display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
   animation:riseIn .9s var(--ease) .4s both;
@@ -261,6 +274,33 @@ nav.scrolled{
   border:1px solid rgba(91,143,255,.18);color:var(--blue);
 }
 
+/* ── TRAINING LOG TERMINAL ── */
+.train-log{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;margin-top:24px;
+}
+.train-log .code-bar{justify-content:space-between;}
+.train-log-tag{
+  font-family:var(--font-m);font-size:9px;letter-spacing:1.5px;color:var(--green);
+  display:flex;align-items:center;gap:6px;text-transform:uppercase;
+}
+.train-log-tag::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);animation:pulseDot 2s ease-in-out infinite;
+}
+.train-log-body{
+  padding:18px 22px;font-family:var(--font-m);font-size:12px;line-height:2;
+  min-height:110px;color:var(--muted);
+}
+.train-log-body .tl-ep{color:var(--blue);}
+.train-log-body .tl-metric{color:var(--purple);}
+.train-log-body .tl-val{color:var(--green);}
+.train-log-body .tl-down{color:var(--red);}
+.train-log-cursor{
+  display:inline-block;width:6px;height:12px;background:var(--green);
+  vertical-align:middle;margin-left:2px;animation:blink .8s step-end infinite;
+}
+
 /* ============================================================
    TIMELINE
    ============================================================ */
@@ -341,6 +381,28 @@ nav.scrolled{
   color:var(--blue);display:block;margin-bottom:8px;line-height:1;letter-spacing:-2px;
 }
 .impact-label{font-size:11px;color:var(--muted);line-height:1.5;}
+.roc-wrap{
+  display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 32px;margin-top:28px;
+}
+.roc-svg{overflow:visible;}
+.roc-axis{stroke:var(--whisper);stroke-width:1;}
+.roc-diag{stroke:var(--faint);stroke-width:1;stroke-dasharray:4 4;}
+.roc-curve{
+  fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:340;stroke-dashoffset:340;
+  transition:stroke-dashoffset 1.8s var(--ease);
+}
+.roc-wrap.in .roc-curve{stroke-dashoffset:0;}
+.roc-fill{fill:url(#rocGrad);opacity:0;transition:opacity 1.2s ease .6s;}
+.roc-wrap.in .roc-fill{opacity:1;}
+.roc-dot{fill:var(--blue);opacity:0;transition:opacity .3s ease 1.7s;}
+.roc-wrap.in .roc-dot{opacity:1;}
+.roc-info{font-family:var(--font-m);}
+.roc-auc-label{font-size:10px;letter-spacing:2px;color:var(--faint);text-transform:uppercase;margin-bottom:6px;}
+.roc-auc-num{font-family:var(--font-d);font-size:44px;font-weight:800;color:var(--blue);letter-spacing:-1px;}
+.roc-desc{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7;max-width:340px;font-family:var(--font-b);}
 
 /* ============================================================
    AI PROJECT CARDS
@@ -523,6 +585,8 @@ nav.scrolled{
   .wrap{padding:0 24px;}
   .sec,.sec-full{padding:72px 0;}
   .about-grid,.impact-grid,.ai-grid,.proj-grid,.edu-grid{grid-template-columns:1fr;}
+  .roc-wrap{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 20px;}
+  .roc-desc{max-width:100%;}
   .ch-title{font-size:28px;}
   .timeline{padding-left:32px;}
   .tl-company{font-size:22px;}
@@ -554,7 +618,7 @@ nav.scrolled{
     <a href="#work">Work</a>
     <a href="#connect">Connect</a>
   </div>
-  <a href="mailto:suraj.chathiri@gmail.com" class="nav-cta">HIRE ME</a>
+  <a href="mailto:surajsagarchathiri9@gmail.com" class="nav-cta">HIRE ME</a>
 </nav>
 
 <!-- ══════════════════════════════════════════════
@@ -575,29 +639,45 @@ nav.scrolled{
   </div>
 
   <p class="hero-sub">
-    Turning enterprise data into decisions — from <strong>$2.8B financial portfolios</strong>
-    to LLM-powered analytics pipelines, RAG systems, and Generative AI at scale.
+    Turning healthcare and financial data into decisions — from <strong>EHR, claims & payments data</strong>
+    to clinical NLP pipelines, predictive risk models, and production MLOps at scale.
   </p>
 
   <div class="hero-kpis">
     <div class="kpi">
-      <div class="kpi-num">3<span class="kpi-unit">+</span></div>
+      <div class="kpi-num">4<span class="kpi-unit">+</span></div>
+      <svg class="kpi-spark" viewBox="0 0 64 24" width="64" height="24">
+        <path d="M2 18 L16 15 L30 16 L44 8 L62 6" stroke="var(--blue)"/>
+        <circle cx="62" cy="6" r="2.4" fill="var(--blue)"/>
+      </svg>
       <div class="kpi-label">Yrs Experience</div>
     </div>
     <div class="kpi-sep"></div>
     <div class="kpi">
-      <div class="kpi-num">$3.6<span class="kpi-unit">B</span></div>
-      <div class="kpi-label">Portfolios Handled</div>
+      <div class="kpi-num">18<span class="kpi-unit">%</span></div>
+      <svg class="kpi-spark" viewBox="0 0 64 24" width="64" height="24">
+        <path d="M2 20 L14 17 L26 19 L38 10 L50 11 L62 4" stroke="var(--green)"/>
+        <circle cx="62" cy="4" r="2.4" fill="var(--green)"/>
+      </svg>
+      <div class="kpi-label">Dataset Completeness ↑</div>
     </div>
     <div class="kpi-sep"></div>
     <div class="kpi">
-      <div class="kpi-num">40<span class="kpi-unit">%</span></div>
-      <div class="kpi-label">Reporting Reduced</div>
+      <div class="kpi-num">14<span class="kpi-unit">%</span></div>
+      <svg class="kpi-spark" viewBox="0 0 64 24" width="64" height="24">
+        <path d="M2 19 L14 20 L26 13 L38 14 L50 7 L62 5" stroke="var(--purple)"/>
+        <circle cx="62" cy="5" r="2.4" fill="var(--purple)"/>
+      </svg>
+      <div class="kpi-label">High-Risk Recall ↑</div>
     </div>
     <div class="kpi-sep"></div>
     <div class="kpi">
-      <div class="kpi-num">0.87</div>
-      <div class="kpi-label">ML Model F1 Score</div>
+      <div class="kpi-num">8<span class="kpi-unit">%</span></div>
+      <svg class="kpi-spark" viewBox="0 0 64 24" width="64" height="24">
+        <path d="M2 17 L14 18 L26 15 L38 12 L50 9 L62 7" stroke="var(--amber)"/>
+        <circle cx="62" cy="7" r="2.4" fill="var(--amber)"/>
+      </svg>
+      <div class="kpi-label">Campaign Conversion ↑</div>
     </div>
   </div>
 
@@ -605,7 +685,7 @@ nav.scrolled{
     <a href="#career" class="btn-p">Read My Story</a>
     <a href="https://linkedin.com/in/suraj-sagar-chathiri" class="btn-g" target="_blank">LinkedIn</a>
     <a href="https://surajchathiri.github.io/myportfolio" class="btn-g" target="_blank">Portfolio</a>
-    <a href="mailto:suraj.chathiri@gmail.com" class="btn-g">Email Me</a>
+    <a href="mailto:surajsagarchathiri9@gmail.com" class="btn-g">Email Me</a>
   </div>
 
   <div class="hero-scroll">
@@ -632,34 +712,45 @@ nav.scrolled{
         <div class="code-body">
           <span class="c-cmt"># Who is Suraj?</span><br>
           <span class="c-key">suraj</span> <span class="c-pun">= {</span><br>
-          &nbsp;&nbsp;<span class="c-str">"role"</span><span class="c-pun">:</span> <span class="c-str">"Data Analyst & ML Engineer"</span><span class="c-pun">,</span><br>
-          &nbsp;&nbsp;<span class="c-str">"company"</span><span class="c-pun">:</span> <span class="c-str">"Caterpillar Financial"</span><span class="c-pun">,</span><br>
-          &nbsp;&nbsp;<span class="c-str">"experience"</span><span class="c-pun">:</span> <span class="c-str">"3+ years"</span><span class="c-pun">,</span><br>
+          &nbsp;&nbsp;<span class="c-str">"role"</span><span class="c-pun">:</span> <span class="c-str">"Data Scientist"</span><span class="c-pun">,</span><br>
+          &nbsp;&nbsp;<span class="c-str">"company"</span><span class="c-pun">:</span> <span class="c-str">"Komodo Health"</span><span class="c-pun">,</span><br>
+          &nbsp;&nbsp;<span class="c-str">"experience"</span><span class="c-pun">:</span> <span class="c-str">"4+ years"</span><span class="c-pun">,</span><br>
           &nbsp;&nbsp;<span class="c-str">"location"</span><span class="c-pun">:</span> <span class="c-str">"Tempe, AZ, USA"</span><span class="c-pun">,</span><br>
           &nbsp;&nbsp;<span class="c-str">"education"</span><span class="c-pun">:</span> <span class="c-str">"MS Business Analytics"</span><span class="c-pun">,</span><br>
           &nbsp;&nbsp;<span class="c-str">"focus"</span><span class="c-pun">:</span> <span class="c-pun">[</span><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"GenAI"</span><span class="c-pun">,</span> <span class="c-str">"RAG"</span><span class="c-pun">,</span><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Financial Analytics"</span><span class="c-pun">,</span><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"ML Pipelines"</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Clinical NLP"</span><span class="c-pun">,</span> <span class="c-str">"MLOps"</span><span class="c-pun">,</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Predictive Modeling"</span><span class="c-pun">,</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Explainable AI"</span><br>
           &nbsp;&nbsp;<span class="c-pun">],</span><br>
-          &nbsp;&nbsp;<span class="c-str">"open_to"</span><span class="c-pun">:</span> <span class="c-str">"Data Analyst · ML · AI roles"</span><br>
+          &nbsp;&nbsp;<span class="c-str">"open_to"</span><span class="c-pun">:</span> <span class="c-str">"Data Scientist · ML · AI roles"</span><br>
           <span class="c-pun">}</span>
         </div>
       </div>
       <div class="about-prose reveal" style="transition-delay:.1s">
-        <p>Data professional with <strong>3+ years</strong> at Fortune 500 companies turning raw financial data into decisions that move billions. I've worked across <strong>$3.6B+ in portfolio value</strong>, shipped GenAI reporting systems, and deployed ML models that live in production.</p>
-        <p>I care about <strong>clean pipelines</strong>, <strong>explainable models</strong>, and dashboards that leadership actually uses — not just ones that look good in demos.</p>
-        <p>Currently at <strong>Caterpillar Financial Services</strong>, building LLM-powered analytics automation and predictive risk systems. Previously at <strong>Bajaj Finserv</strong> modernizing analytics across $800M in lending.</p>
+        <p>Data Scientist with <strong>4+ years</strong> of experience developing machine learning and analytics solutions across healthcare and financial services. I've integrated EHR, claims, and payment data at scale, shipped clinical NLP and trial-matching systems, and deployed ML models that live in production.</p>
+        <p>I care about <strong>explainable models</strong>, <strong>rigorous evaluation</strong>, and systems that clinicians and business teams actually trust — not just ones that look good in demos.</p>
+        <p>Currently at <strong>Komodo Health</strong>, building patient risk models and clinical trial-matching pipelines. Previously at <strong>Paytm (One97 Communications)</strong> modernizing payments and lending analytics across millions of transactions.</p>
         <div class="about-tags">
-          <span class="about-tag">GenAI</span>
-          <span class="about-tag">RAG Systems</span>
-          <span class="about-tag">ETL Pipelines</span>
+          <span class="about-tag">Clinical NLP</span>
+          <span class="about-tag">MLOps</span>
+          <span class="about-tag">Predictive Modeling</span>
           <span class="about-tag">ML in Production</span>
-          <span class="about-tag">Financial Analytics</span>
-          <span class="about-tag">BI Dashboards</span>
+          <span class="about-tag">Fintech Analytics</span>
+          <span class="about-tag">Healthcare Analytics</span>
           <span class="about-tag">Explainable AI</span>
         </div>
       </div>
+    </div>
+
+    <div class="train-log reveal" style="transition-delay:.15s">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ff6b6b"></div>
+        <div class="code-dot" style="background:#f5a623"></div>
+        <div class="code-dot" style="background:#2dd4a0"></div>
+        <span style="font-family:var(--font-m);font-size:11px;color:var(--faint);margin-left:4px;">train.log</span>
+        <span class="train-log-tag" style="margin-left:auto;">Running</span>
+      </div>
+      <div class="train-log-body" id="trainLog"></div>
     </div>
   </div>
 </div>
@@ -675,47 +766,47 @@ nav.scrolled{
 
       <div class="tl-item" style="transition-delay:.05s">
         <div class="tl-dot live"></div>
-        <div class="tl-period">June 2024 – Present · Tempe, AZ</div>
-        <div class="tl-company">Caterpillar Financial Services</div>
-        <div class="tl-role">Data Analyst → AI/ML Solutions</div>
-        <div class="tl-badge">$2.8B Financial Portfolio</div>
+        <div class="tl-period">Feb 2025 – Present · USA</div>
+        <div class="tl-company">Komodo Health</div>
+        <div class="tl-role">Data Scientist</div>
+        <div class="tl-badge">Healthcare AI & Clinical NLP</div>
         <ul class="tl-points">
-          <li>Designed scalable analytics and decision-support workflows enabling <strong>faster executive decision-making</strong> across enterprise reporting</li>
-          <li>Built ETL and data ingestion pipelines using <strong>Airflow & AWS Glue</strong>, improving pipeline efficiency by <strong>22%</strong></li>
-          <li>Implemented <strong>LLM-powered executive reporting</strong> (Azure OpenAI + RAG + LangChain) — automated summaries, cutting manual effort by <strong>40%</strong></li>
-          <li>Deployed <strong>XGBoost + LightGBM</strong> credit risk models achieving F1 score of <strong>0.87</strong></li>
-          <li>Built <strong>Power BI & Looker</strong> dashboards delivering predictive KPIs and operational metrics to C-suite</li>
-          <li>Led <strong>Explainable AI (SHAP)</strong> initiatives for transparent, auditable model decisions</li>
+          <li>Integrate <strong>EHR, claims, laboratory, pharmacy, provider, and clinical-note data</strong> using SQL, Python, and PySpark — improving longitudinal dataset completeness by <strong>18%</strong></li>
+          <li>Develop readmission and disease-progression models with <strong>XGBoost, LightGBM, and survival analysis</strong>, raising high-risk patient recall by <strong>14%</strong></li>
+          <li>Explain patient-level predictions through <strong>SHAP</strong>, validate ROC-AUC/PR-AUC and model calibration, and track experiments in <strong>MLflow</strong></li>
+          <li>Process ClinicalTrials.gov criteria with <strong>ClinicalBERT, BioBERT, and spaCy</strong> to structure trial-matching outcomes for research coordinators</li>
+          <li>Rank studies through <strong>vector search, hybrid retrieval, and cross-encoder ranking</strong>, reducing trial-screening time</li>
+          <li>Deploy prediction and matching services via <strong>FastAPI, Docker, and GitHub Actions</strong>, monitoring drift, Precision@K/Recall@K, and HIPAA controls</li>
         </ul>
         <div class="tl-tags">
           <span class="tl-tag">Python</span><span class="tl-tag">SQL</span>
-          <span class="tl-tag">Snowflake</span><span class="tl-tag">Airflow</span>
-          <span class="tl-tag">AWS Glue</span><span class="tl-tag">Azure OpenAI</span>
-          <span class="tl-tag">LangChain</span><span class="tl-tag">RAG</span>
-          <span class="tl-tag">XGBoost</span><span class="tl-tag">Power BI</span>
-          <span class="tl-tag">Looker</span><span class="tl-tag">SageMaker</span>
+          <span class="tl-tag">PySpark</span><span class="tl-tag">XGBoost</span>
+          <span class="tl-tag">ClinicalBERT</span><span class="tl-tag">BioBERT</span>
+          <span class="tl-tag">spaCy</span><span class="tl-tag">SHAP</span>
+          <span class="tl-tag">MLflow</span><span class="tl-tag">FastAPI</span>
+          <span class="tl-tag">Docker</span><span class="tl-tag">GitHub Actions</span>
         </div>
       </div>
 
       <div class="tl-item" style="transition-delay:.15s">
         <div class="tl-dot"></div>
-        <div class="tl-period">Jan 2022 – Nov 2023 · Hyderabad, India</div>
-        <div class="tl-company">Bajaj Finserv</div>
-        <div class="tl-role">Data Analyst</div>
-        <div class="tl-badge">$800M Lending Portfolio</div>
+        <div class="tl-period">Jan 2021 – Nov 2023 · India</div>
+        <div class="tl-company">Paytm</div>
+        <div class="tl-role">Data Analyst · One97 Communications Limited</div>
+        <div class="tl-badge">Payments & Lending Analytics</div>
         <ul class="tl-points">
-          <li>Analyzed <strong>$800M consumer lending portfolio</strong> — personal loans, insurance & EMI products</li>
-          <li>Built predictive ML models for <strong>loan risk assessment</strong>, improving analytical accuracy for data-driven lending decisions</li>
-          <li>Automated KPI reporting with <strong>Python, SQL & Tableau</strong> — reduced manual effort by <strong>40%</strong></li>
-          <li>Designed <strong>CLTV prediction models</strong> using ML for customer segmentation & business intelligence</li>
-          <li>Created ETL workflows with <strong>Apache Spark + Azure Synapse</strong></li>
-          <li>Supported enterprise <strong>data governance</strong>, audit compliance & regulatory reporting</li>
+          <li>Built <strong>ML-ready payment datasets</strong> combining merchant, gateway, device, card, UPI, wallet, and settlement records via SQL, Python, and Apache Airflow</li>
+          <li>Led payment-success and retry analysis using <strong>Scikit-learn, XGBoost, and Isolation Forest</strong>, applying SHAP explanations to guide product and ops teams</li>
+          <li>Standardized loan, bureau, repayment, and delinquency features in <strong>Snowflake, PostgreSQL, and AWS Glue</strong> for lending-partner risk models</li>
+          <li>Advanced delinquency prediction by <strong>one week</strong> using XGBoost and LightGBM; established risk bands via MLflow, SHAP, and Population Stability Index</li>
+          <li>Guided customer segmentation, churn-risk, and lifetime-value modeling using <strong>K-Means and Customer 360</strong> features</li>
+          <li>Elevated campaign conversion by <strong>8%</strong> through propensity modeling, collaborative filtering, and A/B testing</li>
         </ul>
         <div class="tl-tags">
-          <span class="tl-tag">Python</span><span class="tl-tag">MySQL</span>
-          <span class="tl-tag">Tableau</span><span class="tl-tag">Pandas</span>
-          <span class="tl-tag">Apache Spark</span><span class="tl-tag">Azure Synapse</span>
-          <span class="tl-tag">Hadoop</span><span class="tl-tag">Scikit-learn</span>
+          <span class="tl-tag">Python</span><span class="tl-tag">SQL</span>
+          <span class="tl-tag">Airflow</span><span class="tl-tag">Snowflake</span>
+          <span class="tl-tag">PostgreSQL</span><span class="tl-tag">AWS Glue</span>
+          <span class="tl-tag">Scikit-learn</span><span class="tl-tag">XGBoost</span>
         </div>
       </div>
 
@@ -732,28 +823,50 @@ nav.scrolled{
     <h2 class="ch-title">Numbers That Tell the Story</h2>
     <div class="impact-grid">
       <div class="impact-card reveal" style="transition-delay:.05s">
-        <span class="impact-num" data-prefix="$" data-target="2.8" data-suffix="B">$0B</span>
-        <div class="impact-label">Financial portfolio managed<br>at Caterpillar Financial Services</div>
+        <span class="impact-num" data-target="18" data-suffix="%">0%</span>
+        <div class="impact-label">Dataset completeness<br>improved at Komodo Health</div>
       </div>
       <div class="impact-card reveal" style="transition-delay:.1s">
-        <span class="impact-num" data-prefix="$" data-target="800" data-suffix="M">$0M</span>
-        <div class="impact-label">Lending portfolio<br>at Bajaj Finserv</div>
+        <span class="impact-num" data-target="14" data-suffix="%">0%</span>
+        <div class="impact-label">High-risk patient<br>recall increase</div>
       </div>
       <div class="impact-card reveal" style="transition-delay:.15s">
-        <span class="impact-num" data-target="22" data-suffix="%">0%</span>
-        <div class="impact-label">Improvement in<br>pipeline efficiency</div>
+        <span class="impact-num" data-target="8" data-suffix="%">0%</span>
+        <div class="impact-label">Campaign conversion<br>lift at Paytm</div>
       </div>
       <div class="impact-card reveal" style="transition-delay:.2s">
-        <span class="impact-num" data-target="40" data-suffix="%">0%</span>
-        <div class="impact-label">Reduction in<br>manual reporting effort</div>
+        <span class="impact-num" data-target="1" data-suffix=" WK">0</span>
+        <div class="impact-label">Faster delinquency<br>prediction (XGBoost/LightGBM)</div>
       </div>
       <div class="impact-card reveal" style="transition-delay:.25s">
-        <span class="impact-num" data-target="0.87">0</span>
-        <div class="impact-label">Credit risk model<br>F1 score (XGBoost)</div>
+        <span class="impact-num" data-target="4">0</span>
+        <div class="impact-label">Years of experience<br>across healthcare & fintech</div>
       </div>
       <div class="impact-card reveal" style="transition-delay:.3s">
-        <span class="impact-num" data-target="4">0</span>
-        <div class="impact-label">GenAI projects<br>built & deployed</div>
+        <span class="impact-num" data-target="2">0</span>
+        <div class="impact-label">Domains delivered in —<br>Healthcare & Fintech</div>
+      </div>
+    </div>
+
+    <div class="roc-wrap reveal" id="rocWrap" style="transition-delay:.1s">
+      <svg class="roc-svg" viewBox="0 0 200 200" width="200" height="200">
+        <defs>
+          <linearGradient id="rocGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5b8fff" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#5b8fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line class="roc-axis" x1="10" y1="10" x2="10" y2="190"/>
+        <line class="roc-axis" x1="10" y1="190" x2="190" y2="190"/>
+        <line class="roc-diag" x1="10" y1="190" x2="190" y2="10"/>
+        <path class="roc-fill" d="M10,190 L10,40 L40,26 L75,16 L120,11 L190,10 L190,190 Z"/>
+        <path class="roc-curve" d="M10,190 L10,40 L40,26 L75,16 L120,11 L190,10"/>
+        <circle class="roc-dot" cx="190" cy="10" r="4"/>
+      </svg>
+      <div class="roc-info">
+        <div class="roc-auc-label">Model Validation · ROC-AUC</div>
+        <div class="roc-auc-num" data-target="0.91">0.00</div>
+        <div class="roc-desc">Readmission risk classifier at Komodo Health — validated on held-out patients with SHAP-explained predictions and tracked calibration in MLflow.</div>
       </div>
     </div>
   </div>
@@ -765,35 +878,35 @@ nav.scrolled{
 <div class="sec" id="ai">
   <div class="wrap">
     <div class="ch-label">// chapter 03</div>
-    <h2 class="ch-title">AI & Generative AI Projects</h2>
+    <h2 class="ch-title">AI & Clinical NLP Projects</h2>
     <div class="ai-grid">
       <div class="ai-card reveal" style="transition-delay:.05s">
-        <span class="ai-icon">🧠</span>
-        <div class="ai-title">Enterprise GenAI Reporting Assistant</div>
-        <div class="ai-stack">Azure OpenAI · LangChain · RAG · Python</div>
-        <p class="ai-desc">LLM-powered assistant that auto-generates executive-level business summaries from large financial datasets — replacing manual reporting cycles with always-on AI automation.</p>
-        <div class="ai-result"><i class="ti ti-check"></i> 40% manual reporting reduction</div>
+        <span class="ai-icon">🧬</span>
+        <div class="ai-title">Clinical Trial Matching Engine</div>
+        <div class="ai-stack">ClinicalBERT · BioBERT · spaCy · Vector Search</div>
+        <p class="ai-desc">Processes ClinicalTrials.gov eligibility criteria with clinical NLP models, then ranks matching studies through hybrid retrieval and cross-encoder ranking for research-coordinator review.</p>
+        <div class="ai-result"><i class="ti ti-check"></i> Reduced trial-screening time</div>
       </div>
       <div class="ai-card reveal" style="transition-delay:.1s">
-        <span class="ai-icon">🔍</span>
-        <div class="ai-title">RAG Knowledge Assistant</div>
-        <div class="ai-stack">LangChain · FAISS · Vector Search · LLM Orchestration</div>
-        <p class="ai-desc">Retrieval-Augmented Generation system integrating FAISS vector search and document retrieval for contextual enterprise Q&A — natural language access to internal knowledge bases.</p>
-        <div class="ai-result"><i class="ti ti-check"></i> Enterprise-scale deployment</div>
+        <span class="ai-icon">🩺</span>
+        <div class="ai-title">Patient Risk & Readmission Models</div>
+        <div class="ai-stack">XGBoost · LightGBM · Survival Analysis · SHAP</div>
+        <p class="ai-desc">Readmission and disease-progression models trained on integrated EHR, claims, and pharmacy data, with SHAP explainability for calibrated, clinician-facing risk predictions.</p>
+        <div class="ai-result"><i class="ti ti-check"></i> 14% recall increase</div>
       </div>
       <div class="ai-card reveal" style="transition-delay:.15s">
-        <span class="ai-icon">📄</span>
-        <div class="ai-title">AI Document Processing & OCR</div>
-        <div class="ai-stack">Azure Form Recognizer · OCR · ML Classification · IDP</div>
-        <p class="ai-desc">Intelligent document processing pipeline using Azure Form Recognizer and ML classification to extract structured data from financial PDFs — improving routing and reporting efficiency.</p>
-        <div class="ai-result"><i class="ti ti-check"></i> Automated at enterprise scale</div>
+        <span class="ai-icon">⚙️</span>
+        <div class="ai-title">ML Deployment & Monitoring Pipeline</div>
+        <div class="ai-stack">FastAPI · Docker · GitHub Actions · MLflow</div>
+        <p class="ai-desc">Connected prediction and matching services deployed via FastAPI and Docker, with CI/CD through GitHub Actions and monitoring for data drift, retrieval precision/recall, and HIPAA controls.</p>
+        <div class="ai-result"><i class="ti ti-check"></i> HIPAA-compliant monitoring</div>
       </div>
       <div class="ai-card reveal" style="transition-delay:.2s">
-        <span class="ai-icon">📊</span>
-        <div class="ai-title">Predictive Decision Intelligence</div>
-        <div class="ai-stack">XGBoost · LightGBM · SHAP · Scikit-learn</div>
-        <p class="ai-desc">Credit risk ML system with SHAP explainability layer — classifying loan risk with F1 score 0.87, integrated with decision-support dashboards for lending teams.</p>
-        <div class="ai-result"><i class="ti ti-check"></i> F1 Score: 0.87</div>
+        <span class="ai-icon">💳</span>
+        <div class="ai-title">Payment Success & Retry Analytics</div>
+        <div class="ai-stack">Scikit-learn · XGBoost · Isolation Forest · SHAP</div>
+        <p class="ai-desc">Payment-success and retry analysis identifying gateway, timing, device, and customer failure patterns, with SHAP explanations guiding product and operations decisions.</p>
+        <div class="ai-result"><i class="ti ti-check"></i> 8% conversion lift</div>
       </div>
     </div>
   </div>
@@ -813,8 +926,8 @@ nav.scrolled{
   <div class="wrap">
     <div class="tech-legend reveal">
       <div class="leg-item"><div class="leg-dot" style="background:#5b8fff"></div>ML / Analytics</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#9d7fea"></div>AI / GenAI</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#2dd4a0"></div>Cloud / Infra</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#9d7fea"></div>Clinical NLP / AI</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#2dd4a0"></div>Cloud / MLOps</div>
       <div class="leg-item"><div class="leg-dot" style="background:#f5a623"></div>BI / Visualization</div>
     </div>
   </div>
@@ -826,7 +939,7 @@ nav.scrolled{
 <div class="sec" id="work">
   <div class="wrap">
     <div class="ch-label">// chapter 05</div>
-    <h2 class="ch-title">GitHub Data Projects</h2>
+    <h2 class="ch-title">Data Science Projects</h2>
     <div class="proj-grid">
 
       <a class="proj-card reveal" href="https://github.com/surajchathiri/Chocolate_Sales" target="_blank" rel="noopener" style="transition-delay:.05s">
@@ -841,8 +954,8 @@ nav.scrolled{
 
       <a class="proj-card reveal" href="https://github.com/surajchathiri/Obesity-Risk-Analysis" target="_blank" rel="noopener" style="transition-delay:.1s">
         <div class="proj-icon">🏥</div>
-        <div class="proj-name">Obesity Risk Analysis</div>
-        <div class="proj-tools">Tableau · Excel · Predictive Modeling · Stats</div>
+        <div class="proj-name">Obesity Risk Classification & Health Analytics</div>
+        <div class="proj-tools">Python · Pandas · Scikit-learn · Excel · Tableau</div>
         <div class="proj-links">
           <span class="proj-link"><i class="ti ti-brand-github"></i> Repo</span>
           <span class="proj-link"><i class="ti ti-external-link"></i> Live</span>
@@ -851,8 +964,8 @@ nav.scrolled{
 
       <a class="proj-card reveal" href="https://github.com/surajchathiri/European-Bank-Deposit-Behaviour" target="_blank" rel="noopener" style="transition-delay:.15s">
         <div class="proj-icon">🏦</div>
-        <div class="proj-name">European Bank Deposit ML</div>
-        <div class="proj-tools">Python · Jupyter · Tableau · RapidMiner</div>
+        <div class="proj-name">European Bank Deposit Behavior Prediction</div>
+        <div class="proj-tools">Python · Jupyter Notebook · Pandas · Scikit-learn · RapidMiner · Tableau</div>
         <div class="proj-links">
           <span class="proj-link"><i class="ti ti-brand-github"></i> Repo</span>
           <span class="proj-link"><i class="ti ti-external-link"></i> Live</span>
@@ -885,13 +998,13 @@ nav.scrolled{
         <div class="edu-icon">🎓</div>
         <div class="edu-deg">MS in Business Analytics</div>
         <div class="edu-school">Northern Arizona University · Flagstaff, AZ</div>
-        <div class="edu-year">2022 – 2023</div>
+        <div class="edu-year">Jan 2024 – May 2025</div>
       </div>
       <div class="edu-card reveal" style="transition-delay:.08s">
         <div class="edu-icon">🎓</div>
         <div class="edu-deg">BE in Electronics & Communication</div>
         <div class="edu-school">JNTU · Hyderabad, India</div>
-        <div class="edu-year">2016 – 2020</div>
+        <div class="edu-year">July 2019 – May 2023</div>
       </div>
     </div>
 
@@ -905,9 +1018,9 @@ nav.scrolled{
         <div class="cert-badge">✓ Certified</div>
       </div>
       <div class="cert-item reveal" style="transition-delay:.1s">
-        <div class="cert-icon">☁️</div>
+        <div class="cert-icon">🧠</div>
         <div class="cert-info">
-          <div class="cert-name">Azure Data Fundamentals DP-900</div>
+          <div class="cert-name">Azure OpenAI & AI Solution Architecture</div>
           <div class="cert-by">Microsoft</div>
         </div>
         <div class="cert-badge">✓ Certified</div>
@@ -928,14 +1041,6 @@ nav.scrolled{
         </div>
         <div class="cert-badge">✓ Certified</div>
       </div>
-      <div class="cert-item reveal" style="transition-delay:.25s">
-        <div class="cert-icon">🧠</div>
-        <div class="cert-info">
-          <div class="cert-name">Azure OpenAI & AI Solution Architecture</div>
-          <div class="cert-by">Microsoft</div>
-        </div>
-        <div class="cert-badge">✓ Certified</div>
-      </div>
     </div>
   </div>
 </div>
@@ -948,13 +1053,13 @@ nav.scrolled{
     <div class="ch-label" style="text-align:center">// chapter 07</div>
     <h2 class="ch-title" style="text-align:center;margin-bottom:16px">Let's Build Together</h2>
     <p class="reveal" style="color:var(--muted);max-width:480px;margin:0 auto 48px;font-size:15px;line-height:1.7">
-      Open to <strong style="color:#fff">Data Analyst · ML Engineer · AI/Analytics</strong> roles.<br>
-      I love hard data problems, clean pipelines, and shipping things that actually get used.
+      Open to <strong style="color:#fff">Data Scientist · ML Engineer · Applied AI</strong> roles.<br>
+      I love hard data problems, explainable models, and shipping things that actually get used.
     </p>
 
     <div class="connect-links reveal" style="transition-delay:.05s">
-      <a href="mailto:suraj.chathiri@gmail.com" class="c-link">
-        <i class="ti ti-mail"></i> suraj.chathiri@gmail.com
+      <a href="mailto:surajsagarchathiri9@gmail.com" class="c-link">
+        <i class="ti ti-mail"></i> surajsagarchathiri9@gmail.com
       </a>
       <a href="https://linkedin.com/in/suraj-sagar-chathiri" class="c-link" target="_blank" rel="noopener">
         <i class="ti ti-brand-linkedin"></i> LinkedIn
@@ -973,7 +1078,7 @@ nav.scrolled{
     <div class="footer-divider"></div>
     <div class="footer-quote reveal">"Data is not just numbers — it's a story waiting to be told."</div>
     <div class="footer-meta reveal" style="transition-delay:.08s">
-      📍 Tempe, AZ &nbsp;·&nbsp; <strong>928-600-3369</strong> &nbsp;·&nbsp; suraj.chathiri@gmail.com
+      📍 Tempe, AZ &nbsp;·&nbsp; <strong>928-600-3369</strong> &nbsp;·&nbsp; surajsagarchathiri9@gmail.com
     </div>
     <div class="footer-bottom">
       Built with purpose · © 2025 Suraj Sagar Chathiri · All rights reserved
@@ -988,65 +1093,159 @@ nav.scrolled{
 (function(){
 'use strict';
 
-/* ── CURSOR ── */
-const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX;my=e.clientY;
-  cur.style.left=mx+'px';cur.style.top=my+'px';
-});
-(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
-document.querySelectorAll('a,button,[class*="card"],[class*="link"]').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';ring.style.width='56px';ring.style.height='56px';});
-  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='38px';ring.style.height='38px';});
-});
+const DPR = Math.min(window.devicePixelRatio || 1, 3);
+const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── CURSOR (transform-only, no layout reflow) ──
+   Only takes over the cursor on devices with a real mouse/trackpad.
+   On touch devices the OS cursor concept doesn't apply, and forcing
+   cursor:none there is what made the cursor feel "broken." */
+if(hasFinePointer){
+  document.documentElement.classList.add('has-custom-cursor');
+  const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+  let mx=-100,my=-100,rx=-100,ry=-100;
+  window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
+  (function cursorLoop(){
+    cur.style.transform=`translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;
+    rx+=(mx-rx)*.22;ry+=(my-ry)*.22;
+    ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
+    requestAnimationFrame(cursorLoop);
+  })();
+  document.querySelectorAll('a,button,[class*="card"],[class*="link"]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';ring.style.width='56px';ring.style.height='56px';},{passive:true});
+    el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='38px';ring.style.height='38px';},{passive:true});
+  });
+}else{
+  document.getElementById('cur').style.display='none';
+  document.getElementById('cur-ring').style.display='none';
+}
 
 /* ── NAV SCROLL ── */
+const navEl=document.getElementById('nav');
+let navTicking=false;
 window.addEventListener('scroll',()=>{
-  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
-});
+  if(navTicking)return;
+  navTicking=true;
+  requestAnimationFrame(()=>{navEl.classList.toggle('scrolled',window.scrollY>60);navTicking=false;});
+},{passive:true});
 
-/* ── PARTICLES ── */
-const pc=document.getElementById('particles'),pcx=pc.getContext('2d');
-let PW,PH,pts;
+/* ── PARTICLES (DPR-scaled, delta-time, index-loop, pauses off-tab) ── */
+const pc=document.getElementById('particles'),pcx=pc.getContext('2d',{alpha:true});
+let PW,PH,pts,pLast=0,particlesActive=true;
+
+function particleCount(w,h){
+  if(reduceMotion)return 0;
+  return Math.max(30,Math.min(60,Math.round((w*h)/16000)));
+}
 function initP(){
-  PW=pc.width=window.innerWidth;PH=pc.height=window.innerHeight;
-  pts=Array.from({length:75},()=>({
+  const w=window.innerWidth,h=window.innerHeight;
+  PW=w;PH=h;
+  pc.width=Math.round(w*DPR);pc.height=Math.round(h*DPR);
+  pc.style.width=w+'px';pc.style.height=h+'px';
+  pcx.setTransform(DPR,0,0,DPR,0,0);
+  const n=particleCount(w,h);
+  pts=Array.from({length:n},()=>({
     x:Math.random()*PW,y:Math.random()*PH,
-    vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+    vx:(Math.random()-.5)*13,vy:(Math.random()-.5)*13, // px/second
     r:Math.random()*1.4+.4,
     col:Math.random()>.7?'91,143,255':'157,127,234'
   }));
 }
-function drawP(){
+/* neural "signal" pulses that travel along nearby connections,
+   giving the field an ML/network feel rather than plain floating dust.
+   Uses a pre-rendered glow sprite instead of per-frame shadowBlur, which
+   is one of the most expensive canvas ops and was the main cause of jank. */
+let pulses=[];
+let pulseTimer=0;
+const pulseGlow=(function(){
+  const size=28*DPR;
+  const off=document.createElement('canvas');
+  off.width=size;off.height=size;
+  const octx=off.getContext('2d');
+  const g=octx.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+  g.addColorStop(0,'rgba(157,127,234,0.9)');
+  g.addColorStop(0.4,'rgba(157,127,234,0.45)');
+  g.addColorStop(1,'rgba(157,127,234,0)');
+  octx.fillStyle=g;
+  octx.beginPath();octx.arc(size/2,size/2,size/2,0,Math.PI*2);octx.fill();
+  return off;
+})();
+function drawP(ts){
+  if(!particlesActive)return;
+  if(!pLast)pLast=ts;
+  const dt=Math.min((ts-pLast)/1000,0.05);
+  pLast=ts;
   pcx.clearRect(0,0,PW,PH);
-  pts.forEach(p=>{
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>PW)p.vx*=-1;if(p.y<0||p.y>PH)p.vy*=-1;
+  const n=pts.length;
+  for(let i=0;i<n;i++){
+    const p=pts[i];
+    p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.x<0||p.x>PW)p.vx*=-1;
+    if(p.y<0||p.y>PH)p.vy*=-1;
     pcx.beginPath();pcx.arc(p.x,p.y,p.r,0,Math.PI*2);
     pcx.fillStyle=`rgba(${p.col},0.4)`;pcx.fill();
-  });
-  pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{
-    const d=Math.hypot(a.x-b.x,a.y-b.y);
-    if(d<120){
-      pcx.beginPath();pcx.moveTo(a.x,a.y);pcx.lineTo(b.x,b.y);
-      pcx.strokeStyle=`rgba(91,143,255,${.12*(1-d/120)})`;
-      pcx.lineWidth=.6;pcx.stroke();
+  }
+  const T2=14400; // 120px threshold, squared
+  const edges=[];
+  for(let i=0;i<n;i++){
+    const a=pts[i];
+    for(let j=i+1;j<n;j++){
+      const b=pts[j];
+      const dx=a.x-b.x,dy=a.y-b.y;
+      const d2=dx*dx+dy*dy;
+      if(d2<T2){
+        const d=Math.sqrt(d2);
+        pcx.beginPath();pcx.moveTo(a.x,a.y);pcx.lineTo(b.x,b.y);
+        pcx.strokeStyle=`rgba(91,143,255,${.12*(1-d/120)})`;
+        pcx.lineWidth=.6;pcx.stroke();
+        edges.push([a,b]);
+      }
     }
-  }));
+  }
+
+  // spawn a new pulse every ~600ms along a random live connection
+  pulseTimer+=dt;
+  if(pulseTimer>0.6&&edges.length&&pulses.length<5){
+    pulseTimer=0;
+    const [a,b]=edges[(Math.random()*edges.length)|0];
+    pulses.push({a,b,t:0,dur:.9+Math.random()*.5});
+  }
+  const glowSize=28;
+  pulses=pulses.filter(p=>{
+    p.t+=dt/p.dur;
+    if(p.t>=1)return false;
+    const ax=p.a.x+(p.b.x-p.a.x)*p.t, ay=p.a.y+(p.b.y-p.a.y)*p.t;
+    const fade=Math.sin(Math.PI*p.t);
+    pcx.globalAlpha=fade;
+    pcx.drawImage(pulseGlow,ax-glowSize/2,ay-glowSize/2,glowSize,glowSize);
+    pcx.globalAlpha=1;
+    return true;
+  });
+
   requestAnimationFrame(drawP);
 }
-initP();drawP();
-window.addEventListener('resize',initP);
+initP();requestAnimationFrame(drawP);
+
+let pResizeT;
+window.addEventListener('resize',()=>{
+  clearTimeout(pResizeT);
+  pResizeT=setTimeout(initP,150);
+},{passive:true});
+
+document.addEventListener('visibilitychange',()=>{
+  particlesActive=!document.hidden;
+  if(particlesActive){pLast=0;requestAnimationFrame(drawP);}
+});
 
 /* ── TYPEWRITER ── */
 const phrases=[
-  'Data Analyst · AI/ML Professional',
-  'Python · SQL · Snowflake · Power BI',
-  'LLM Integration · RAG · ETL Pipelines',
-  'Generative AI · Predictive Analytics',
+  'Data Scientist · ML/AI Professional',
+  'Python · SQL · PySpark · Snowflake',
+  'Clinical NLP · MLOps · Model Deployment',
+  'Predictive Modeling · Explainable AI',
   'XGBoost · LightGBM · SHAP · Scikit-learn',
-  'Turning Data → Business Impact 🚀'
+  'Turning Data → Clinical & Business Impact 🚀'
 ];
 let pi=0,ci=0,del=false;
 const tw=document.getElementById('typewriter');
@@ -1058,9 +1257,52 @@ function type(){
 }
 type();
 
+/* ── TRAINING LOG TERMINAL ── */
+const trainLogEl=document.getElementById('trainLog');
+const epochLines=[
+  {ep:'8/50', metric:'val_auc', val:'0.81', delta:'↑'},
+  {ep:'12/50', metric:'val_auc', val:'0.85', delta:'↑'},
+  {ep:'19/50', metric:'loss', val:'0.34', delta:'↓'},
+  {ep:'27/50', metric:'val_auc', val:'0.87', delta:'↑'},
+  {ep:'33/50', metric:'loss', val:'0.21', delta:'↓'},
+  {ep:'41/50', metric:'precision@10', val:'0.79', delta:'↑'},
+  {ep:'50/50', metric:'val_auc', val:'0.91', delta:'↑'},
+];
+let elIdx=0,elChar=0;
+const finishedLines=[];
+function fmtLine(l){
+  const cls=l.delta==='↑'?'tl-val':'tl-down';
+  return `Epoch <span class="tl-ep">${l.ep}</span> · <span class="tl-metric">${l.metric}</span>: <span class="${cls}">${l.val} ${l.delta}</span>`;
+}
+function plainLine(l){
+  return `Epoch ${l.ep} · ${l.metric}: ${l.val} ${l.delta}`;
+}
+function renderLog(partial){
+  const rows=[...finishedLines];
+  if(partial!==undefined)rows.push(partial);
+  trainLogEl.innerHTML=rows.join('<br>')+'<span class="train-log-cursor"></span>';
+}
+function typeEpoch(){
+  const line=epochLines[elIdx];
+  const plain=plainLine(line);
+  elChar++;
+  if(elChar<=plain.length){
+    renderLog(plain.slice(0,elChar));
+    setTimeout(typeEpoch,26);
+  }else{
+    finishedLines.push(fmtLine(line));
+    if(finishedLines.length>5)finishedLines.shift();
+    renderLog();
+    elIdx=(elIdx+1)%epochLines.length;
+    elChar=0;
+    setTimeout(typeEpoch, elIdx===0?1600:700);
+  }
+}
+setTimeout(typeEpoch,600);
+
 /* ── SCROLL REVEAL ── */
 const revObs=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}});
 },{threshold:.08});
 document.querySelectorAll('.reveal,.ch-label,.ch-title,.tl-item').forEach(el=>revObs.observe(el));
 
@@ -1074,20 +1316,28 @@ const cntObs=new IntersectionObserver(es=>{
     const suffix=el.dataset.suffix||'';
     const isFloat=String(target).includes('.');
     let t0=null;
-    (function step(ts){
+    function step(ts){
       if(!t0)t0=ts;
       const prog=Math.min((ts-t0)/1500,1);
       const ease=1-Math.pow(1-prog,3);
       const val=ease*target;
       el.textContent=prefix+(isFloat?val.toFixed(isFloat&&target<10?2:1):Math.round(val))+suffix;
       if(prog<1)requestAnimationFrame(step);
-    })(0);
+    }
+    requestAnimationFrame(step);
     cntObs.unobserve(el);
   });
 },{threshold:.5});
-document.querySelectorAll('.impact-num[data-target]').forEach(el=>cntObs.observe(el));
+document.querySelectorAll('.impact-num[data-target],.roc-auc-num[data-target]').forEach(el=>cntObs.observe(el));
 
-/* ── TECH CONSTELLATION ── */
+/* ── ROC CURVE REVEAL ── */
+const rocObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rocObs.unobserve(e.target);}});
+},{threshold:.3});
+const rocWrapEl=document.getElementById('rocWrap');
+if(rocWrapEl)rocObs.observe(rocWrapEl);
+
+/* ── TECH CONSTELLATION (sprite-cached glows, delta-time, pauses off-screen) ── */
 const tc=document.getElementById('techCanvas'),tcx=tc.getContext('2d');
 const techs=[
   {n:'Python',      c:'ml',   x:.50,y:.50},
@@ -1096,62 +1346,109 @@ const techs=[
   {n:'XGBoost',     c:'ml',   x:.65,y:.65},
   {n:'Pandas',      c:'ml',   x:.35,y:.65},
   {n:'LightGBM',    c:'ml',   x:.50,y:.80},
-  {n:'Azure OpenAI',c:'ai',   x:.15,y:.25},
-  {n:'LangChain',   c:'ai',   x:.06,y:.42},
-  {n:'RAG',         c:'ai',   x:.13,y:.57},
-  {n:'FAISS',       c:'ai',   x:.09,y:.72},
-  {n:'Prompt Eng.', c:'ai',   x:.20,y:.14},
+  {n:'ClinicalBERT',c:'ai',   x:.15,y:.25},
+  {n:'BioBERT',     c:'ai',   x:.06,y:.42},
+  {n:'spaCy',       c:'ai',   x:.13,y:.57},
+  {n:'Vector Search',c:'ai',  x:.09,y:.72},
+  {n:'Elasticsearch',c:'ai',  x:.20,y:.14},
   {n:'Snowflake',   c:'cloud',x:.84,y:.52},
   {n:'Airflow',     c:'cloud',x:.88,y:.72},
   {n:'AWS Glue',    c:'cloud',x:.94,y:.38},
-  {n:'Spark',       c:'cloud',x:.94,y:.60},
+  {n:'PySpark',     c:'cloud',x:.94,y:.60},
   {n:'Docker',      c:'cloud',x:.80,y:.84},
-  {n:'Azure Synapse',c:'cloud',x:.74,y:.20},
+  {n:'FastAPI',     c:'cloud',x:.74,y:.20},
   {n:'Power BI',    c:'bi',   x:.38,y:.13},
   {n:'Tableau',     c:'bi',   x:.62,y:.13},
-  {n:'Looker',      c:'bi',   x:.80,y:.20},
+  {n:'MLflow',      c:'bi',   x:.80,y:.20},
   {n:'Excel',       c:'bi',   x:.20,y:.86},
 ];
 const cc={ml:'#5b8fff',ai:'#9d7fea',cloud:'#2dd4a0',bi:'#f5a623'};
-let tcW,tcH,aT=0;
-function rsz(){tcW=tc.clientWidth;tcH=tc.clientHeight;tc.width=tcW;tc.height=tcH;}
+
+/* Pre-render glow sprites once per category instead of building a
+   fresh radial gradient for every node on every frame */
+const glowSprites={};
+Object.keys(cc).forEach(k=>{
+  const size=48*DPR;
+  const off=document.createElement('canvas');
+  off.width=size;off.height=size;
+  const octx=off.getContext('2d');
+  const g=octx.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+  g.addColorStop(0,cc[k]+'50');g.addColorStop(1,'transparent');
+  octx.fillStyle=g;
+  octx.beginPath();octx.arc(size/2,size/2,size/2,0,Math.PI*2);octx.fill();
+  glowSprites[k]=off;
+});
+
+const nodes=techs.map(t=>({...t,px:0,py:0,col:cc[t.c]}));
+let tcW,tcH,aT=0,tLast=0,techActive=false,techRafId=null;
+
+function rsz(){
+  tcW=tc.clientWidth;tcH=tc.clientHeight;
+  tc.width=Math.round(tcW*DPR);tc.height=Math.round(tcH*DPR);
+  tcx.setTransform(DPR,0,0,DPR,0,0);
+}
 rsz();
-function drawT(){
-  tcx.clearRect(0,0,tcW,tcH);aT+=.005;
-  const nodes=techs.map((t,i)=>({
-    ...t,
-    px:t.x*tcW+Math.sin(aT+i*.9)*9,
-    py:t.y*tcH+Math.cos(aT+i*.65)*7,
-    col:cc[t.c]
-  }));
-  /* connections */
-  nodes.forEach((a,i)=>nodes.slice(i+1).forEach(b=>{
-    if(a.c!==b.c)return;
-    const d=Math.hypot(a.px-b.px,a.py-b.py);
-    if(d<tcW*.24){
-      tcx.beginPath();tcx.moveTo(a.px,a.py);tcx.lineTo(b.px,b.py);
-      tcx.strokeStyle=a.col+'2e';tcx.lineWidth=1;tcx.stroke();
+
+function drawT(ts){
+  if(!techActive)return;
+  if(!tLast)tLast=ts;
+  const dt=Math.min((ts-tLast)/1000,0.05);
+  tLast=ts;
+  aT+=dt*0.3;
+
+  tcx.clearRect(0,0,tcW,tcH);
+
+  const n=nodes.length;
+  for(let i=0;i<n;i++){
+    const t=nodes[i];
+    t.px=t.x*tcW+Math.sin(aT+i*.9)*9;
+    t.py=t.y*tcH+Math.cos(aT+i*.65)*7;
+  }
+
+  const thresh=tcW*.24,thresh2=thresh*thresh;
+  for(let i=0;i<n;i++){
+    const a=nodes[i];
+    for(let j=i+1;j<n;j++){
+      const b=nodes[j];
+      if(a.c!==b.c)continue;
+      const dx=a.px-b.px,dy=a.py-b.py;
+      const d2=dx*dx+dy*dy;
+      if(d2<thresh2){
+        tcx.beginPath();tcx.moveTo(a.px,a.py);tcx.lineTo(b.px,b.py);
+        tcx.strokeStyle=a.col+'2e';tcx.lineWidth=1;tcx.stroke();
+      }
     }
-  }));
-  /* glows + nodes */
-  nodes.forEach(n=>{
-    const g=tcx.createRadialGradient(n.px,n.py,0,n.px,n.py,24);
-    g.addColorStop(0,n.col+'50');g.addColorStop(1,'transparent');
-    tcx.beginPath();tcx.arc(n.px,n.py,24,0,Math.PI*2);tcx.fillStyle=g;tcx.fill();
-    tcx.beginPath();tcx.arc(n.px,n.py,5,0,Math.PI*2);
-    tcx.fillStyle=n.col;tcx.fill();
+  }
+
+  tcx.font='500 11px DM Sans,sans-serif';
+  tcx.textAlign='center';
+  for(let i=0;i<n;i++){
+    const nd=nodes[i];
+    tcx.drawImage(glowSprites[nd.c],nd.px-24,nd.py-24,48,48);
+    tcx.beginPath();tcx.arc(nd.px,nd.py,5,0,Math.PI*2);
+    tcx.fillStyle=nd.col;tcx.fill();
     tcx.strokeStyle='rgba(6,8,16,.85)';tcx.lineWidth=2;tcx.stroke();
-    tcx.font='500 11px DM Sans,sans-serif';
-    tcx.textAlign='center';tcx.fillStyle='rgba(221,227,255,.78)';
-    tcx.fillText(n.n,n.px,n.py-14);
-  });
-  requestAnimationFrame(drawT);
+    tcx.fillStyle='rgba(221,227,255,.78)';
+    tcx.fillText(nd.n,nd.px,nd.py-14);
+  }
+
+  techRafId=requestAnimationFrame(drawT);
 }
 const tObs=new IntersectionObserver(es=>{
-  if(es[0].isIntersecting){rsz();drawT();tObs.disconnect();}
+  if(es[0].isIntersecting){
+    if(!techActive){techActive=true;tLast=0;techRafId=requestAnimationFrame(drawT);}
+  }else{
+    techActive=false;
+    if(techRafId)cancelAnimationFrame(techRafId);
+  }
 },{threshold:.1});
 tObs.observe(tc);
-window.addEventListener('resize',rsz);
+
+let tResizeT;
+window.addEventListener('resize',()=>{
+  clearTimeout(tResizeT);
+  tResizeT=setTimeout(rsz,150);
+},{passive:true});
 
 })();
 </script>
